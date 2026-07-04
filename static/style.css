@@ -1,0 +1,456 @@
+/* bagian reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+html{
+    scroll-behavior:smooth;
+}
+body{
+    background:#f4f6f9;
+    color:#333;
+    line-height:1.6;
+}
+
+/* bagian container */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+.section{
+    padding:90px 0;
+    scroll-margin-top:80px;
+}
+.section-title{
+    text-align:center;
+    font-size:34px;
+    color:#2563EB;
+    margin-bottom:40px;
+}
+
+/* bagian navbar */
+.header{
+    width:100%;
+    background:#2563EB;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    box-shadow:0 3px 8px rgba(0,0,0,.15);
+}
+.nav-bar{
+    height:70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.brand{
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+}
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    transition:.3s;
+}
+.nav-links a:hover{
+    color:#dbeafe;
+}
+
+/* bagian home */
+.hero-section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:white;
+    padding-top:70px;
+    scroll-margin-top:80px;
+}
+.hero-title{
+    color:#2563EB;
+    font-size:54px;
+    margin-bottom:20px;
+}
+.hero-subtitle{
+    color:#555;
+    font-size:28px;
+    margin-bottom:20px;
+}
+.hero-desc{
+    max-width:700px;
+    margin:auto;
+    margin-bottom:35px;
+    color:#666;
+    font-size:17px;
+}
+
+/* bagian tombol */
+.btn{
+    display:inline-block;
+    background:#2563EB;
+    color:white;
+    text-decoration:none;
+    padding:14px 34px;
+    border-radius:8px;
+    transition:.3s;
+    font-size:16px;
+    border:none;
+    cursor:pointer;
+}
+.btn:hover{
+    background:#1d4ed8;
+}
+
+/* tombol kontrol */
+.btn-control{
+    padding:10px 22px;
+    border:none;
+    border-radius:8px;
+    color:white;
+    cursor:pointer;
+    margin:5px;
+    font-size:15px;
+    transition:.3s;
+}
+.btn-control.on{
+    background:#22c55e;
+}
+.btn-control.off{
+    background:#ef4444;
+}
+.btn-control:hover{
+    opacity:.85;
+}
+
+/* bagian card */
+.card-title{
+    text-align:center;
+    color:#2563EB;
+    margin-bottom:20px;
+    font-size:22px;
+}
+.spacer{
+    height:35px;
+}
+
+/* bagian monitoring */
+.monitoring-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+.sensor-card{
+    text-align:center;
+}
+.sensor-value{
+    font-size:48px;
+    font-weight:bold;
+    color:#2563EB;
+    margin:20px 0;
+}
+.unit{
+    font-size:22px;
+}
+.sensor-card p{
+    margin-bottom:10px;
+    color:#555;
+}
+
+/* bagian status sensor */
+.status-pill{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:8px 18px;
+    border-radius:20px;
+    color:white;
+    font-size:14px;
+    font-weight:bold;
+}
+.normal{
+    background:#22c55e;
+}
+.warning{
+    background:#f59e0b;
+}
+.danger{
+    background:#ef4444;
+}
+
+/* bagian status kualitas udara */
+.status-summary-card{
+    grid-column:1/-1;
+    text-align:center;
+}
+.sensor-summary-value{
+    font-size:38px;
+    color:#2563EB;
+    font-weight:bold;
+    margin:20px 0;
+}
+.sensor-summary-note{
+    color:#666;
+    margin-bottom:20px;
+}
+.summary-meta{
+    margin-top:15px;
+}
+.summary-meta-label{
+    display:block;
+    color:#666;
+    margin-bottom:5px;
+}
+.summary-meta-value{
+    font-weight:bold;
+}
+
+/* bagian kontrol */
+.control-layout{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+/* card utama */
+.control-main{
+    grid-column:1/3;
+}
+
+/* card kontrol */
+.control-card{
+    text-align:center;
+}
+.control-status{
+    font-size:18px;
+    margin:20px 0;
+}
+.control-status strong{
+    color:#2563EB;
+}
+
+/* tombol */
+.button-group{
+    margin-top:20px;
+}
+.button-group form{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+/* efek card */
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+    transition:.3s;
+}
+.card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 18px rgba(0,0,0,.12);
+}
+
+/* bagian riwayat */
+.table-card{
+    overflow-x:auto;
+}
+.data-table{
+    width:100%;
+    min-width:700px;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+.data-table thead{
+    background:#2563EB;
+    color:white;
+}
+.data-table th{
+    padding:14px;
+    text-align:center;
+}
+.data-table td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #dddddd;
+}
+.data-table tbody tr:nth-child(even){
+    background:#f8fafc;
+}
+.data-table tbody tr:hover{
+    background:#e8f0ff;
+}
+
+/* bagian grafik */
+canvas{
+    width:100% !important;
+    max-height:420px;
+}
+
+
+/* bagian tentang sistem */
+.about-card{
+    margin-bottom:40px;
+}
+/* diagram */
+.flow-diagram{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:25px;
+}
+.flow-step{
+    width:190px;
+    min-height:140px;
+    background:#2563EB;
+    color:white;
+    border-radius:10px;
+    padding:18px;
+    text-align:center;
+}
+.flow-step strong{
+    display:block;
+    margin-bottom:10px;
+    font-size:17px;
+}
+.flow-step p{
+    font-size:13px;
+    line-height:1.5;
+}
+.flow-arrow{
+    font-size:30px;
+    color:#2563EB;
+    font-weight:bold;
+}
+
+/* bagian tim */
+.team-section{
+    margin-top:50px;
+}
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+.team-card{
+    text-align:center;
+}
+.team-card strong{
+    display:block;
+    color:#2563EB;
+    font-size:19px;
+    margin-bottom:10px;
+}
+.team-card span{
+    color:#666;
+    font-size:16px;
+}
+
+/* footernya */
+.closing-text{
+    margin-top:60px;
+    text-align:center;
+    line-height:2;
+    color:#555;
+    font-size:16px;
+}
+.closing-text strong{
+    color:#2563EB;
+}
+
+/* responsif */
+@media(max-width:992px){
+    .nav-bar{
+        flex-direction:column;
+        height:auto;
+        padding:15px 0;
+    }
+    .nav-links{
+        margin-top:15px;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+    }
+    .hero-title{
+        font-size:42px;
+    }
+    .hero-subtitle{
+        font-size:24px;
+    }
+    .control-layout{
+        grid-template-columns:1fr;
+    }
+    .control-main{
+        grid-column:auto;
+    }
+    .team-grid{
+        grid-template-columns:1fr;
+    }
+}
+@media(max-width:768px){
+    .section{
+        padding:70px 0;
+    }
+    .hero-title{
+        font-size:34px;
+    }
+    .hero-subtitle{
+        font-size:21px;
+    }
+    .hero-desc{
+        font-size:15px;
+    }
+    .sensor-value{
+        font-size:38px;
+    }
+    .flow-diagram{
+        flex-direction:column;
+    }
+    .flow-arrow{
+        transform:rotate(90deg);
+    }
+    .flow-step{
+        width:100%;
+        max-width:280px;
+    }
+}
+@media(max-width:500px){
+    .container{
+        width:95%;
+    }
+    .btn{
+        width:100%;
+    }
+    .button-group form{
+        flex-direction:column;
+    }
+    .btn-control{
+        width:100%;
+    }
+    .card{
+        padding:18px;
+    }
+}   
+
+/* footer */
+.footer{
+    background:#2563EB;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:60px;
+}

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Quality Monitoring System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- bagian navbar -->
+    <header class="header">
+        <div class="container nav-bar">
+            <div class="brand">
+                Air Quality Monitoring
+            </div>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#monitoring">Monitoring</a>
+                <a href="#kontrol">Kontrol</a>
+                <a href="#riwayat">Riwayat</a>
+                <a href="#tentang">Tentang</a>
+            </nav>
+        </div>
+    </header>
+  
+    <!-- bagian home -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">
+                AIR QUALITY MONITORING SYSTEM
+            </h1>
+            <h2 class="hero-subtitle">
+                Pemantauan Kondisi Udara Secara Realtime
+            </h2>
+            <p class="hero-desc">
+                Kualitas udara merupakan faktor penting yang memengaruhi kesehatan
+                dan kenyamanan manusia. Sistem monitoring ini dirancang untuk
+                memantau suhu, kelembapan, dan konsentrasi gas secara realtime
+                sehingga perubahan kondisi udara dapat teridentifikasi lebih awal.
+            </p>
+            <a href="#monitoring" class="btn">
+                Mulai Monitoring
+            </a>
+        </div>
+    </section>
+
+    <!-- bagian monitoring -->
+    <section id="monitoring" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                Monitoring
+            </h2>
+            <div class="monitoring-grid">
+
+                <!-- bagian nilai suhu -->
+                <div class="card sensor-card">
+                    <h3 class="card-title">
+                        Suhu
+                    </h3>
+                    <div
+                        class="sensor-value"
+                        id="temp-value">
+                        {{ temperature }}
+                        <span class="unit">°C</span>
+                    </div>
+
+                    <p>Status</p>
+
+                    <span
+                        id="temp-status"
+                        class="status-pill
+                        {% if temp_status == 'Normal' %}
+                        normal
+                        {% elif temp_status == 'Panas' %}
+                        danger
+                        {% else %}
+                        warning
+                        {% endif %}
+                        ">
+                        {{ temp_status }}
+                    </span>
+                </div>
+
+                <!-- bagian nilai  kelembapan -->
+                <div class="card sensor-card">
+                    <h3 class="card-title">
+                        Kelembapan
+                    </h3>
+                    <div
+                        class="sensor-value"
+                        id="hum-value">
+                        {{ humidity }}
+                        <span class="unit">%</span>
+                    </div>
+
+                    <p>Status</p>
+
+                    <span
+                        id="hum-status"
+                        class="status-pill
+                        {% if humidity_status == 'Normal' %}
+                        normal
+                        {% else %}
+                        warning
+                        {% endif %}
+                        ">
+                        {{ humidity_status }}
+                    </span>
+                </div>
+
+                <!-- bagian nilai sensor mq135 -->
+                <div class="card sensor-card">
+                    <h3 class="card-title">
+                        Gas MQ135
+                    </h3>
+                    <div
+                        class="sensor-value"
+                        id="gas-value">
+                        {{ gas }}
+                        <span class="unit">ppm</span>
+                    </div>
+
+                    <p>Status</p>
+
+                    <span
+                        id="gas-status"
+                        class="status-pill
+                        {% if gas_status == 'Baik' %}
+                        normal
+                        {% elif gas_status == 'Siaga' %}
+                        warning
+                        {% else %}
+                        danger
+                        {% endif %}
+                        ">
+                        {{ gas_status }}
+                    </span>
+                </div>
+
+                <!-- status kualitas udara -->
+                <div class="card status-summary-card">
+                    <h3 class="card-title">
+                        Status Kualitas Udara
+                    </h3>
+                    <div
+                        id="air-quality"
+                        class="sensor-summary-value
+                        {% if air_quality_status == 'AMAN' %}
+                        normal
+                        {% elif air_quality_status == 'SIAGA' %}
+                        warning
+                        {% else %}
+                        danger
+                        {% endif %}
+                        ">
+                        {{ air_quality_status }}
+                    </div>
+
+                    <p
+                        id="air-note"
+                        class="sensor-summary-note">
+                        {{ air_quality_note }}
+                    </p>
+
+                    <div class="summary-meta">
+                        <span class="summary-meta-label">
+                            Pembaruan Terakhir
+                        </span>
+                        <span
+                            id="last-update"
+                            class="summary-meta-value">
+                            {{ last_update }}
+                        </span>
+                    </div>
+                </div>
+                <!-- Status ESP8266 -->
+                <div class="card sensor-card">
+                    <h3 class="card-title">
+                        Status ESP8266
+                    </h3>
+                    <div
+                        class="sensor-value"
+                        id="esp-online">
+                        {% if esp_connected %}
+                            🟢 Online
+                        {% else %}
+                            🔴 Offline
+                        {% endif %}
+                    </div>
+                    <p>Last Ping</p>
+                    <span class="status-pill
+                    {% if esp_connected %}
+                    normal
+                    {% else %}
+                    danger
+                    {% endif %}
+                    ">
+                        <span class="esp-status">
+                          {{ last_ping }}
+                      </span>
+                    </span>
+                </div>
+            </div>
+          </div>
+    </section>
+
+    <!-- bagian kontrol -->
+    <section id="kontrol" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                Kontrol
+            </h2>
+            <div class="control-layout">
+
+                <!-- bagian status alat -->
+                <div class="card control-card control-main">
+                    <h3 class="card-title">
+                        Status Alat
+                    </h3>
+                    <p class="control-status">
+                        Status :
+                        <strong>
+                            {% if device_on %}
+                                AKTIF
+                            {% else %}
+                                NONAKTIF
+                            {% endif %}
+                        </strong>
+                      </p>
+                    <div class="button-group">
+                        <form action="{{ url_for('control_device') }}" method="POST">
+                            <input type="hidden" name="scroll" value="kontrol">
+
+                            <button
+                                type="submit"
+                                name="state"
+                                value="on"
+                                class="btn-control on">
+                                Hidupkan
+                            </button>
+
+                            <button
+                                type="submit"
+                                name="state"
+                                value="off"
+                                class="btn-control off">
+                                Matikan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- bagian kontrol sensor dht11 -->
+                <div class="card control-card">
+                    <h3 class="card-title">
+                        Sensor DHT11
+                    </h3>
+                    <p class="control-status">
+                        Status :
+                        <strong>
+                            {% if dht_on %}
+                                AKTIF
+                            {% else %}
+                                NONAKTIF
+                            {% endif %}
+                        </strong>
+                    </p>
+                    <div class="button-group">
+                        <form action="{{ url_for('control_dht11') }}" method="POST">
+                            <button
+                                type="submit"
+                                name="state"
+                                value="on"
+                                class="btn-control on">
+                                Hidupkan
+                            </button>
+
+                            <button
+                                type="submit"
+                                name="state"
+                                value="off"
+                                class="btn-control off">
+                                Matikan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- bagian kontrol sensor mq135 -->
+                <div class="card control-card">
+                    <h3 class="card-title">
+                        Sensor MQ135
+                    </h3>
+                    <p class="control-status">
+                        Status :
+                        <strong>
+                            {% if mq_on %}
+                                AKTIF
+                            {% else %}
+                                NONAKTIF
+                            {% endif %}
+                        </strong>
+                    </p>
+                    <div class="button-group">
+                        <form action="{{ url_for('control_mq135') }}" method="POST">
+                            <button
+                                type="submit"
+                                name="state"
+                                value="on"
+                                class="btn-control on">
+                                Hidupkan
+                            </button>
+
+                            <button
+                                type="submit"
+                                name="state"
+                                value="off"
+                                class="btn-control off">
+                                Matikan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- bagian riwayat -->
+    <section id="riwayat" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                Riwayat Pemantauan
+            </h2>
+
+            <!-- bagian data sensor -->
+            <div class="card table-card">
+                <h3 class="card-title">
+                    Data Sensor
+                </h3>
+                <table class="data-table">
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Waktu</th>
+                            <th>Suhu (°C)</th>
+                            <th>Kelembapan (%)</th>
+                            <th>Gas (ppm)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="history-body">
+                        {% if sensor_history %}
+                        {% for row in sensor_history %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ row.waktu }}</td>
+                            <td>{{ row.suhu }}</td>
+                            <td>{{ row.kelembapan }}</td>
+                            <td>{{ row.gas }}</td>
+                            <td>{{ row.status }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr>
+                          <td colspan="6" style="text-align:center;">
+                              Belum ada data sensor.
+                          </td>
+                      </tr>
+                      {% endif %}
+                    </tbody>
+                  </table>
+            </div>
+            <div class="spacer"></div>
+
+            <!-- bagian riwayat  notifikasi -->
+            <div class="card table-card">
+                <h3 class="card-title">
+                    Riwayat Notifikasi
+                </h3>
+                <table class="data-table">
+
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Waktu</th>
+                            <th>Status</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+
+                   <tbody id="notification-body">
+                    {% if notification_history %}
+                    {% for row in notification_history %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ row.waktu }}</td>
+                        <td>{{ row.status }}</td>
+                        <td>{{ row.keterangan }}</td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="4" style="text-align:center;">
+                            Belum ada riwayat notifikasi.
+                        </td>
+                    </tr>
+                    {% endif %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="spacer"></div>
+
+            <!-- bagian grafik -->
+            <div class="card">
+                <h3 class="card-title">
+                    Grafik Pemantauan
+                </h3>
+                <canvas id="sensorChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+   <!-- bagian tentang sistem -->
+    <section id="tentang" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                Tentang Sistem
+            </h2>
+            <div class="card about-card">
+                <h3 class="card-title">
+                    Cara Kerja Sistem
+                </h3>
+                <div class="flow-diagram">
+                    <div class="flow-step">
+                        <strong>DHT11</strong>
+                        <p>
+                            Mengukur suhu dan kelembapan udara.
+                        </p>
+                    </div>
+
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <strong>MQ135</strong>
+                        <p>
+                            Mengukur konsentrasi gas diudara.
+                        </p>
+                    </div>
+
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <strong>Arduino Uno</strong>
+                        <p>
+                            Membaca seluruh data sensor.
+                        </p>
+                    </div>
+
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <strong>ESP8266</strong>
+                        <p>
+                            Mengirim data sensor melalui jaringan WiFi.
+                        </p>
+                    </div>
+
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <strong>Flask Server</strong>
+                        <p>
+                            Mengolah data, menerima kontrol dari dashboard,
+                            dan mengatur komunikasi sistem.
+                        </p>
+                    </div>
+
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <strong>SQLite</strong>
+                        <p>
+                            Menyimpan riwayat data sensor
+                            dan notifikasi.
+                        </p>
+                    </div>
+
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <strong>Dashboard Web</strong>
+                        <p>
+                            Menampilkan monitoring dan
+                            mengendalikan sistem.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- bagian tim -->
+            <div class="team-section">
+                <h3 class="card-title">
+                    Tim Pengembang
+                </h3>
+                <div class="team-grid">
+                    <div class="card team-card">
+                        <strong>
+                            Menova Priscillia Salamba
+                        </strong>
+                        <span>
+                            140910250027
+                        </span>
+                    </div>
+
+                    <div class="card team-card">
+                        <strong>
+                            Naufal Pradiptya Ardhana Nindyo
+                        </strong>
+                        <span>
+                            140910250028
+                        </span>
+                    </div>
+
+                    <div class="card team-card">
+                        <strong>
+                            Felicia Daniella
+                        </strong>
+                        <span>
+                            140910250033
+                        </span>
+                    </div>
+
+                    <div class="card team-card">
+                        <strong>
+                            George Grenaldo Buntoro
+                        </strong>
+                        <span>
+                            140910250034
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- bagian penutup -->
+            <div class="closing-text">
+                <p>
+                    <strong>
+                        Tugas Besar Proyek Mata Kuliah Pemrograman 2
+                    </strong>
+                </p>
+                <p>
+                    Program Studi Teknik Elektro
+                </p>
+                <p>
+                    Universitas Padjadjaran
+                </p>
+            </div>
+        </div>
+    </section>
+
+  <!-- bagian chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <footer class="footer">
+        <p>Air Quality Monitoring System © 2026</p>
+    </footer>
+</body>
+</html>
